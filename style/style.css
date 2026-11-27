@@ -148,3 +148,41 @@ code {
   font-family: monospace;
   font-size: 0.9em;
 }
+
+.doc-box pre {
+    background-color: #160baf;
+    border: 1px solid #ffffff33;
+    border-radius: 10px;
+    padding: 18px;
+    overflow-x: auto;
+    margin: 15px 0;
+    text-align: left;
+}
+
+.doc-box pre code {
+    background: none;
+    color: #ffffff;
+    padding: 0;
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre;
+}
+
+.doc-box h3 {
+    color: #ffd700;
+    margin-top: 25px;
+}
+
+@media (max-width: 800px) {
+    .penguin {
+        display: none;
+    }
+
+    main {
+        box-sizing: border-box;
+    }
+
+    .title {
+        font-size: 34px;
+    }
+}
