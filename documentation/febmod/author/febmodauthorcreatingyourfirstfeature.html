@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../../style/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+    <title>Feb Empire - FebMod</title>
+</head>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-kotlin.min.js"></script>
+<body>
+    <main>
+        <h1 class="title">FebMod Author Documentation</h1>
+
+        <nav class="nav-bar">
+            <a href="../../../index.html" class="active">Home</a>
+            <a href="../../../pages/about.html">About</a>
+        </nav>
+
+        <div class="penguins">
+            <img src="../../../svg/febmodpenguin.svg" class="penguin left" alt="FEB penguin">
+            <img src="../../../svg/febmodpenguin.svg" class="penguin right" alt="FEB penguin">
+        </div>
+
+        <div class="doc-box">
+            <h2>How do I create my first feature?</h2>
+
+            <p>
+                For this example we will create a simple command that sends
+                a message in chat.
+            </p>
+
+            <p>To create your first feature, follow the steps below:</p>
+
+            <ol>
+                <li>
+                    Start by creating a new Kotlin file for your feature.
+                    You can call this file <code>MyFirstFeature.kt</code>.
+                </li>
+
+                <li>
+                    Now you can implement the minimal logic for this to work.
+                </li>
+            </ol>
+
+            <p>Here is the code:</p>
+
+            <pre><code class="language-kotlin">package com.example.febmod.addon
+
+import com.feb.mod.api.command.CommandApi
+import com.feb.mod.api.chat.ModMessage
+
+object MyFirstFeature {
+    fun register(commands: CommandApi) {
+        commands.register("helloworld") {
+            execute()
+        }
+    }
+
+    private fun execute() {
+        ModMessage.send("Hello World!")
+    }
+}</code></pre>
+
+            <p>
+                This code uses two APIs from FebMod: the Command API and the Chat API.
+                The Command API allows you to register commands that start with the
+                <code>.</code> prefix.
+
+                    The Chat API allows you to send messages in chat using
+                <code>ModMessage.send()</code>.
+            </p>
+        </div>
+    </main>
+
+    <footer>Made by Februari10</footer>
+</body>
+
+</html>

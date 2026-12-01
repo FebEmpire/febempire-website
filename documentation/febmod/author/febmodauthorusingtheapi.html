@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../../style/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+    <title>Feb Empire - FebMod</title>
+</head>
+
+<body>
+    <main>
+        <h1 class="title">FebMod Author Documentation</h1>
+
+        <nav class="nav-bar">
+            <a href="../../../index.html" class="active">Home</a>
+            <a href="../../../pages/about.html">About</a>
+        </nav>
+
+        <div class="penguins">
+            <img src="../../../svg/febmodpenguin.svg" class="penguin left" alt="FebMod penguin">
+            <img src="../../../svg/febmodpenguin.svg" class="penguin right" alt="FebMod penguin">
+        </div>
+
+        <div class="doc-box">
+            <h2>How can I make a command using the API?</h2>
+
+            <p>
+                Creating a command using the FebMod API is one of the
+                easiest things you can do. The Command API allows you
+                to register custom commands that can be executed directly
+                through Minecraft chat. Almost all the API can be seen on the FebMod github page <a href="https://github.com/FebEmpire/febmod/tree/main/src/main/kotlin/com/feb/mod/api">here</a>.
+            </p>
+
+            <p>To create a command, follow the steps below:</p>
+
+            <ol>
+                <li>
+                    Start by creating a new Kotlin file for your command.
+                    You can call this file <code>MyFirstCommand.kt</code>.
+                </li>
+
+                <li>
+                    Import the Command API and create an object to hold
+                    your command registration.
+                </li>
+
+                <li>
+                    Register your command using the
+                    <code>commands.register()</code> method.
+                </li>
+            </ol>
+
+            <p>Here is the code:</p>
+
+            <pre><code class="language-kotlin">package com.example.febmod.addon
+
+import com.feb.mod.api.command.CommandApi
+
+object MyCommand {
+    fun register(commands: CommandApi) {
+        commands.register("mycommand") {
+        }
+    }
+}</code></pre>
+
+            <p>
+                This is the minimum code required to register a command
+                using the <code>.</code> prefix. Once registered, you can
+                execute it by typing <code>.mycommand</code> in Minecraft chat.
+            </p>
+
+            <h2>Command aliases</h2>
+
+            <p>
+                You can also register multiple names for the same command.
+                These are called aliases. All aliases execute the same
+                command handler, so you don't need to register each
+                command separately.
+            </p>
+
+            <p>For example:</p>
+
+            <pre><code class="language-kotlin">package com.example.febmod.addon
+
+import com.feb.mod.api.command.CommandApi
+
+object MyCommand {
+    fun register(commands: CommandApi) {
+        commands.register(
+            "mycommand",
+            "myverycoolcommand",
+            "myawesomecommand"
+        ) {
+        }
+    }
+}</code></pre>
+
+            <p>
+                Now all three commands work:
+                <code>.mycommand</code>,
+                <code>.myverycoolcommand</code> and
+                <code>.myawesomecommand</code>.
+            </p>
+
+            <h2>Making your command do something</h2>
+
+            <p>
+                So far, our commands don't actually do anything.
+                You can put code inside the command handler to decide
+                what happens when someone executes your command.
+            </p>
+
+            <p>
+                For example, let's make a command that sends a message
+                in Minecraft chat using the FebMod Chat API.
+            </p>
+
+            <pre><code class="language-kotlin">package com.example.febmod.addon
+
+import com.feb.mod.api.command.CommandApi
+import com.feb.mod.api.chat.ModMessage
+
+object MyCommand {
+    fun register(commands: CommandApi) {
+        commands.register("hello") {
+            ModMessage.send("Hello from my command!")
+        }
+    }
+}</code></pre>
+
+            <p>
+                Now, when you type <code>.hello</code> in chat,
+                FebMod will send <code>Hello from my command!</code>.
+            </p>
+
+            <h2>Registering your command</h2>
+
+            <p>
+                Creating the command object is not enough on its own.
+                You also need to register it during your addon's
+                initialization.
+            </p>
+
+            <p>
+                For example, if you have a <code>CommandApi</code>
+                instance in your addon's command manager, call
+                <code>MyCommand.register(commands)</code> during
+                initialization.
+            </p>
+
+            <pre><code class="language-kotlin">object Command {
+    private val commands = CommandApi("my-addon")
+
+    fun registerAll() {
+        MyCommand.register(commands)
+    }
+
+    fun unregisterAll() {
+        commands.clear()
+    }
+}</code></pre>
+
+            <p>
+                Remember to unregister your commands when your addon
+                is unloaded. This prevents commands from remaining
+                registered after your addon has been removed.
+            </p>
+
+        </div>
+    </main>
+
+    <footer>Made by Februari10</footer>
+
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-kotlin.min.js"></script>
+</body>
+
+</html>

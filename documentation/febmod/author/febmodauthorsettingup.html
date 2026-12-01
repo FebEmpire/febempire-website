@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../../style/style.css">
+    <title>Feb Empire - FebMod</title>
+</head>
+
+<body>
+    <main>
+        <h1 class="title">FebMod Author Documentation</h1>
+
+        <nav class="nav-bar">
+            <a href="../../../index.html" class="active">Home</a>
+            <a href="../../../pages/about.html">About</a>
+        </nav>
+
+        <div class="penguins">
+            <img src="../../../svg/febmodpenguin.svg" class="penguin left">
+            <img src="../../../svg/febmodpenguin.svg" class="penguin right">
+        </div>
+
+        <div class="doc-box">
+            <h2>How do I make my own FebMod Addon?</h2>
+            <p>Go to <a href="https://github.com/FebEmpire/febmod-addon-template">FebMod Addon Template</a> And click on the green button in the top right corner that says "Use this template"</p>
+            <p>This will let you create your own github repository for your addon.</p>
+            <p>Then you can clone it to your code edtior like intellij or visual studio code for example.</p>
+            <p>Links:</p>
+            <ol>
+                <li><a href="https://www.jetbrains.com/idea/">IntelliJ IDEA</a></li>
+                <li><a href="https://code.visualstudio.com/">Visual Studio Code</a></li>
+            </ol>
+            <p>After you've cloned the repository, you can open it in your preferred code editor and start developing your addon.</p>
+            <p>The first time you open the project, you might need to import the Gradle project. This can take a few minutes.</p>
+            <p>To build the addon into a jar file you can use the following commands:</p>
+            <p>For Windows:</p>
+            <code>gradlew build</code>
+            <p>For Linux/Mac:</p>
+            <code>./gradlew build</code>
+            <p>The jar will end up in the <code>build/libs</code> folder.</p>
+        </div>
+
+        <div class="doc-box">
+            <h2>What mods do I need to use FebMod?</h2>
+            <p>Using FebMod requires 2 mods:</p>
+            <ol>
+                <li><a href="https://modrinth.com/mod/fabric-api">Fabric API</a></li>
+                <li><a href="https://modrinth.com/mod/fabric-language-kotlin">Fabric Language Kotlin</a></li>
+            </ol>
+        </div>
+
+        <div class="doc-box">
+            <h2>How do I add an addon to FebMod?</h2>
+            <p>The steps are really easy:</p>
+            <ol>
+                <li>Download FebMod and put it in your mods folder.</li>
+                <li>Launch your game once, then close it. This creates the <code>addons</code> folder.</li>
+                <li>Go to <code>minecraft/febmod/addons</code>.</li>
+                <li>Drop your addon's JAR file into the <code>addons</code> folder.</li>
+            </ol>
+        </div>
+
+        <div class="doc-box">
+            <h2>How do I open FebMod GUI?</h2>
+            <p>There is 2 commands you can use to open the GUI</p>
+            <ol>
+                <li>Use <code>.f</code></li>
+                <li>Use <code>.f addon</code></li>
+            </ol>
+        </div>
+
+    </main>
+
+    <footer>Made by Februari10</footer>
+</body>
+
+</html>
